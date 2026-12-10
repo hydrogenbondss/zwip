@@ -111,6 +111,20 @@ def build_packet(profile: SpokeoProfile) -> tuple[PacketSection, ...]:
                 "Spokeo emails a confirmation link to your contact email for EACH request. "
                 "The request is NOT processed until you click that link. Check spam/junk."
             )),
+            *((
+                f"Listing {index} — email confirmation",
+                (
+                    f"Spokeo sends a separate confirmation link for this listing to "
+                    f"{profile.contact_email}. Click it — the opt-out for {url} is NOT "
+                    "processed until you do. Check spam/junk. If the email has not arrived "
+                    "yet, interrupt this walkthrough (Ctrl-C) and re-run the same command "
+                    "later; your approval stays recorded and nothing is submitted twice."
+                ),
+            ) for index, url in enumerate(profile.listing_urls, start=1)),
+            ("After confirming", (
+                "Wait about 72 hours, then re-search each listing URL before verifying. "
+                "A confirmation email alone is NOT proof of removal."
+            )),
         )),
         PacketSection("Keep in mind", (
             ("Reappearance", (

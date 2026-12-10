@@ -1,5 +1,7 @@
 # Zwip
 
+**The open-source alternative to DeleteMe/Incogni.**
+
 **Formerly DocuBye.**
 
 [![tests](https://github.com/hydrogenbondss/Zwip/actions/workflows/tests.yml/badge.svg)](https://github.com/hydrogenbondss/Zwip/actions/workflows/tests.yml)
@@ -9,6 +11,21 @@
 Zwip aims to do more than list privacy risks or generate opt-out instructions. It is being designed to carry out authorised removal workflows in a real browser, handle routine steps automatically, ask for help when a site requires human judgement, and keep an honest record of what happened.
 
 > **Project status: early prototype.** The current runnable workflow uses a local synthetic site only. It does not connect to real data brokers and does not submit real removal requests.
+
+## Who this is for
+
+- **People who want to remove their own listings from data brokers themselves** — with a tool that guides each step, tracks what happened, and never calls a request "removed" without evidence. You do the submitting in your own browser; Zwip keeps the honest record.
+- **People who want the work to stay local and auditable** — profiles and evidence stay in gitignored files on your own machine; nothing is sent to a broker or a server by the tool.
+- **Developers and privacy tinkerers** who want an open, inspectable alternative to closed removal services and are comfortable with a command-line tool that is still early.
+
+**Who it is not for yet:** anyone who wants a done-for-you replacement for DeleteMe or Incogni today. Zwip has **no live broker yet** — the first real broker (Spokeo) is still being rehearsed, and every removal is owner-executed, one listing at a time. If you need removals handled for you now, use an existing service and check back later.
+
+## Free vs paid
+
+This split is the plan and will not move:
+
+- **Free, forever (open source, AGPL-3.0):** the CLI, discovery guidance, guided opt-out packets, approval and verification tracking, and the local task store. Everything needed to remove your own listings yourself stays free and open.
+- **Paid (planned, not yet available):** a hosted tier, monitoring and scheduled re-checks, and verified removals at scale. Nothing is for sale today — there is no hosted service, no payment flow, and no paid feature in this repo yet.
 
 ## Current prototype
 
@@ -112,7 +129,11 @@ Live validation of the read path is **manual**: you walk the wizard in your own 
 - Roadmap: docs/ROADMAP.md
 - Stack decision record: docs/STACK_DECISION.md
 - Google integration (read-only dry run): docs/integrations/google.md
+- Spokeo integration (guided, owner-executed): docs/integrations/spokeo.md
+- MCP design note (not built yet): docs/MCP_DESIGN.md
 
 ## Licence
 
-MIT. See LICENSE.
+Zwip is licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See LICENSE.
+
+For a commercial licence, contact the maintainer via GitHub: https://github.com/hydrogenbondss — a separate commercial licence is available on request.

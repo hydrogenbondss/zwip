@@ -91,6 +91,8 @@ _Amendment (Milestone 4 session 1): guided data-broker integrations — the agen
 
 - [x] Extract the guided-submission core (packet, walkthrough, typed gate, single-use approval, evidence-gated verify) into a source-agnostic module.
 - [x] First data-broker adapter: guided Spokeo opt-out (`zwip submit-spokeo`), owner-executed with owner-solved CAPTCHA; evidence-gated verification. Not yet tested against the live site; owner rehearsal pending.
+
+_Amendment (Spokeo rehearsal prep, 2026-12-10): the email-confirmation loop is now tracked per listing in the guided packet (each listing gets its own confirmation checklist entry, walked before the typed gate), and a Day 0 / Day 3+ live-rehearsal runbook is in docs/integrations/spokeo.md. Still not tested against the live site; a confirmation email alone is explicitly not sufficient verification evidence — a re-search screenshot after ~72 hours is required._
 - [x] Second data-broker adapter: guided PeopleConnect Suppression Center flow (`zwip submit-peopleconnect`), owner-executed by design (PeopleConnect refuses authorized agents); suppression is documented as not deletion. Not yet tested against the live site; owner rehearsal pending.
 - [x] Broker task creation is first-class: the task ID is optional on broker submit commands and omitting it auto-creates a `discovered` task.
 - [x] Third data-broker adapter: guided Whitepages suppression (`zwip submit-whitepages`) — the phone-verification flow shape, owner answers the automated call and enters the code personally. Not yet tested against the live site; owner rehearsal pending.
@@ -104,6 +106,8 @@ _Amendment (Milestone 4 session 1): guided data-broker integrations — the agen
 ## Later — Broader ecosystem
 
 Possible future work includes additional countries, community-maintained adapters, local-model support, and integrations for account deletion or search-result removal. These should follow evidence of a reliable core, not precede it.
+
+MCP server for agents — design note in docs/MCP_DESIGN.md (2026-12-10). Build only after the first real broker (Spokeo) works end-to-end. It would expose the human-approved workflows only (discover / guided packet / approve / verify), never the synthetic prototype, and the typed human confirmation gate must not be confirmable by the calling agent.
 
 ## Non-negotiable release gates
 

@@ -55,6 +55,20 @@ def test_packet_structure_and_per_url_iteration(tmp_path):
     assert "alex.example@example.test" in opt_out["Listing 1"]
     confirm = dict(packet[2].entries)
     assert "NOT processed" in confirm["Verification link"]
+    # Email confirmation is tracked per listing, not as one generic note, and
+    # the typed gate fires only after this section is walked.
+    assert list(confirm) == [
+        "Verification link",
+        "Listing 1 — email confirmation",
+        "Listing 2 — email confirmation",
+        "After confirming",
+    ]
+    assert "NOT processed" in confirm["Listing 1 — email confirmation"]
+    assert "https://www.spokeo.com/Example-Person/California-Synthetic" in confirm["Listing 1 — email confirmation"]
+    assert "https://www.spokeo.com/Example-Person/New-York-Synthetic" in confirm["Listing 2 — email confirmation"]
+    assert "alex.example@example.test" in confirm["Listing 1 — email confirmation"]
+    assert "72 hours" in confirm["After confirming"]
+    assert "NOT proof of removal" in confirm["After confirming"]
     assert "quarterly" in dict(packet[3].entries)["Reappearance"]
 
 
@@ -92,6 +106,8 @@ def test_discovered_task_reaches_owner_submitted_via_gate(tmp_path):
     # No profile values anywhere outside the terminal display.
     assert any("Example-Person/California-Synthetic" in line for line in out_lines)
     assert any("alex.example@example.test" in line for line in out_lines)
+    assert any("Listing 1 — email confirmation" in line for line in out_lines)
+    assert any("Listing 2 — email confirmation" in line for line in out_lines)
     blob = json.dumps(result.to_public_dict()) + json.dumps(store.evidence_for(task.task_id))
     assert "alex.example@example.test" not in blob
     assert "Example-Person" not in blob
